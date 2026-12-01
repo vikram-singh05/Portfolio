@@ -1741,6 +1741,13 @@
       color: var(--ink);
     }
 
+    .cert-doc-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
     .cert-doc-shot {
       margin: 0 auto;
       width: fit-content;
@@ -2733,6 +2740,7 @@
         style="padding: 2.5rem; display: flex; flex-direction: column; justify-content: space-between; gap: 3rem; position: relative; overflow: hidden; cursor: pointer;"
         data-title="Node.js (Intermediate)" data-issuer="HackerRank" data-date="Sep 2026" data-grade="Verified"
         data-id="961c981db240" data-image="certificates/certificate-nodejs.jpg"
+        data-pdf="certificates/nodejs_intermediate certificate.pdf"
         data-url="https://www.hackerrank.com/certificates/961c981db240">
         <div
           style="position: absolute; top: -50px; right: -50px; width: 150px; height: 150px; background: radial-gradient(circle, rgba(139,92,246,0.15) 0%, transparent 70%); border-radius: 50%;">
@@ -2763,6 +2771,7 @@
         style="padding: 2.5rem; display: flex; flex-direction: column; justify-content: space-between; gap: 3rem; position: relative; overflow: hidden; cursor: pointer;"
         data-title="React (Basic)" data-issuer="HackerRank" data-date="Sep 2026" data-grade="Verified"
         data-id="5f0bed28dcdc" data-image="certificates/certificate-react.jpg"
+        data-pdf="certificates/react_basic certificate.pdf"
         data-url="https://www.hackerrank.com/certificates/5f0bed28dcdc">
         <div
           style="position: absolute; top: -50px; right: -50px; width: 150px; height: 150px; background: radial-gradient(circle, rgba(236,72,153,0.15) 0%, transparent 70%); border-radius: 50%;">
@@ -3707,8 +3716,13 @@
         const issuer = escapeHTML(d.issuer);
         const date = escapeHTML(d.date);
         const url = d.url || '';
+        const pdf = d.pdf || '';
         const link = url
           ? `<a class="pdf-pill${d.image ? '' : ' primary'}" href="${escapeHTML(url)}" target="_blank" rel="noopener">${d.image ? 'Verify original ↗' : 'Open the official certificate ↗'}</a>`
+          : '';
+        // The issued PDF ships with the site, so the viewer can hand it over
+        const download = pdf
+          ? `<a class="pdf-pill" href="${escapeHTML(encodeURI(pdf))}" download>Download PDF ↓</a>`
           : '';
 
         // Real scanned/issued document supplied with the portfolio.
@@ -3719,7 +3733,7 @@
                 <div class="cert-doc-meta">
                   <h4>${title}</h4>
                 </div>
-                ${link}
+                <div class="cert-doc-links">${download}${link}</div>
               </div>
               <figure class="cert-doc-shot">
                 <picture>
@@ -3748,7 +3762,7 @@
                 <div><dt>Issued</dt><dd>${date || '—'}</dd></div>
                 ${d.id ? `<div><dt>Credential ID</dt><dd>${escapeHTML(d.id)}</dd></div>` : ''}
               </dl>
-              ${link}
+              <div class="cert-doc-links">${download}${link}</div>
               <p class="cert-doc-note">This record mirrors the live credential on ${issuer} — no copy is stored here.</p>
             </div>
           </div>`;
