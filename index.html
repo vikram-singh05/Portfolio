@@ -540,6 +540,17 @@
       animation: ambientDrift 48s ease-in-out infinite alternate;
     }
 
+    /* -- Phone widths never draw more than a few hundred CSS px of this field,
+       and the cover crop hides the sides anyway, so they pull a half-size
+       render instead of the 2560 px one -- */
+    @media (max-width: 768px) {
+      .ambient-photo {
+        background-image: url("assets/ambient-tech-1280.jpg");
+        background-image: image-set(url("assets/ambient-tech-1280.webp") type("image/webp"),
+            url("assets/ambient-tech-1280.jpg") type("image/jpeg"));
+      }
+    }
+
     /* -- Grade: keeps white type legible over the bright caustics and pushes the
        corners to near-black so the glass rim has a hard edge to sit against -- */
     .ambient-grade {
